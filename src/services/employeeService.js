@@ -28,6 +28,23 @@ async function listEmployees(mode) {
   return employees.map((emp) => emp.get({ plain: true }));
 }
 
+async function listEmployeeContacts(mode) {
+  if (normalizeMode(mode) === MODE.SQL) {
+    const [rows] = await pool.query('SELECT id, first_name, last_name, email FROM employees ORDER BY id DESC');
+    return rows.map((record) => ({
+      id: record.id,
+      firstName: record.first_name,
+      lastName: record.last_name,
+      email: record.email
+    }));
+  }
+  const employees = await db.Employee.findAll({
+    attributes: ['id', 'firstName', 'lastName', 'email'],
+    order: [['id', 'DESC']]
+  });
+  return employees.map((emp) => emp.get({ plain: true }));
+}
+
 async function getEmployeeById(id, mode) {
   if (normalizeMode(mode) === MODE.SQL) {
     const [rows] = await pool.query('SELECT * FROM employees WHERE id = ?', [id]);
@@ -74,6 +91,7 @@ async function deleteEmployee(id, mode) {
 
 module.exports = {
   listEmployees,
+  listEmployeeContacts,
   getEmployeeById,
   createEmployee,
   updateEmployee,

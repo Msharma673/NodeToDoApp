@@ -11,6 +11,7 @@ module.exports = {
           email: 'rahul.verma@example.com',
           phone: '9876543210',
           city: 'Delhi',
+          age: 32,
           created_at: now,
           updated_at: now
         },
@@ -19,6 +20,7 @@ module.exports = {
           email: 'kavya.nair@example.com',
           phone: '9123456780',
           city: 'Bengaluru',
+          age: 28,
           created_at: now,
           updated_at: now
         }

@@ -11,6 +11,22 @@ exports.list = async (req, res, next) => {
   }
 };
 
+exports.listContacts = async (req, res, next) => {
+  try {
+    const data = await employeeService.listEmployeeContacts(parseMode(req));
+    res.json(
+      data.map((employee) => ({
+        id: employee.id,
+        firstName: employee.firstName,
+        lastName: employee.lastName,
+        email: employee.email
+      }))
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
 exports.getById = async (req, res, next) => {
   try {
     const employee = await employeeService.getEmployeeById(req.params.id, parseMode(req));

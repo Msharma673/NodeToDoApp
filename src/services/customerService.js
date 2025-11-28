@@ -14,6 +14,7 @@ const mapCustomer = (record) => ({
   email: record.email,
   phone: record.phone,
   city: record.city,
+  age: record.age,
   createdAt: record.createdAt ?? record.created_at,
   updatedAt: record.updatedAt ?? record.updated_at
 });
@@ -38,9 +39,9 @@ async function getCustomerById(id, mode) {
 
 async function createCustomer(data, mode) {
   if (normalizeMode(mode) === MODE.SQL) {
-    const payload = [data.name, data.email, data.phone || null, data.city || null];
+    const payload = [data.name, data.email, data.phone || null, data.city || null, data.age ?? null];
     const [result] = await pool.execute(
-      'INSERT INTO customers (name, email, phone, city, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())',
+      'INSERT INTO customers (name, email, phone, city, age, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
       payload
     );
     return getCustomerById(result.insertId, MODE.SQL);
@@ -51,9 +52,9 @@ async function createCustomer(data, mode) {
 
 async function updateCustomer(id, data, mode) {
   if (normalizeMode(mode) === MODE.SQL) {
-    const values = [data.name, data.email, data.phone || null, data.city || null, id];
+    const values = [data.name, data.email, data.phone || null, data.city || null, data.age ?? null, id];
     await pool.execute(
-      'UPDATE customers SET name = ?, email = ?, phone = ?, city = ?, updated_at = NOW() WHERE id = ?',
+      'UPDATE customers SET name = ?, email = ?, phone = ?, city = ?, age = ?, updated_at = NOW() WHERE id = ?',
       values
     );
     return getCustomerById(id, MODE.SQL);

@@ -47,3 +47,24 @@ Is file me bataya gaya hai ki table, column aur seed data ko kaise manage karein
 - Agar migration fail ho to log me SQL error dekhkar fix karo aur `db:migrate:undo` karke dobara run karo.
 
 Itna kaafi hai — ab aap kisi bhi table/column/seed ko deterministic tarike se manage kar sakte ho.
+
+
+1. Kya migration pehle run hua hai?
+Pehle age column actually table mein hona zaroori hai:
+cd /Users/learning/NodejsToDOApp# pehle migrationsnpx sequelize db:migrate
+Agar migration nahin chala hoga, to seed run karte waqt age ke saath insert fail ho jayega (Unknown column 'age' in 'field list' type error).
+
+2. Seed ko dobara run karna (undo + all)
+Agar aapne pehle bhi seed run kiya hua hai, to db:seed:all same records dubara insert nahi karega kyunki unique email constraint se error aa jayega.
+Isliye:
+npx sequelize db:seed:all
+cd /Users/learning/NodejsToDOApp# pehle saare seeds undonpx sequelize db:seed:undo:all# phir dobara apply sab seedsnpx sequelize db:seed:all
+Ya npm scripts se:
+npm run db:seed:undonpm run db:seed
+
+
+3. Verify karna ki age aa raha hai ya nahi
+MySQL shell / client mein jaa ke:
+SELECT name, city, age FROM customers;
+Agar purane rows pehle se the, unka age NULL rahega (seed unko touch nahi karta).
+Naye seeded rows (Rahul, Kavya) pe age 32, 28 dikhega agar sab sahi hai.

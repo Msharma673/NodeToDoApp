@@ -12,7 +12,8 @@ const customerSchema = Joi.object({
   name: Joi.string().trim().min(2).max(120).required(),
   email: Joi.string().email().required(),
   phone: Joi.string().trim().max(20).allow(null, ''),
-  city: Joi.string().trim().max(80).allow(null, '')
+  city: Joi.string().trim().max(80).allow(null, ''),
+  age: Joi.number().integer().min(0).max(150).allow(null)
 });
 
 const validate = (schema) => (req, res, next) => {
